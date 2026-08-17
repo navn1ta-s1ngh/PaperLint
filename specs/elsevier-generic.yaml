@@ -1,0 +1,38 @@
+# Elsevier generic rule spec (spec §9.3).
+#
+# Thin on purpose (~8-10 rules eventually, spec §3): Elsevier exists to
+# prove the rule schema generalizes, not to be a complete template.
+# Elsevier uses author-year citations and a single column, in contrast
+# to IEEE's numbered citations and two columns — the citation_match
+# rule below is expected to be the one that forces engine changes when
+# this spec is implemented for real (spec §9.3).
+
+- id: ELS-ABS-001
+  scope: abstract
+  check: word_count
+  params:
+    min: 100
+    max: 300
+  severity: error
+  engine: deterministic
+  message: "Elsevier abstracts should be 100-300 words"
+  source: "Elsevier Author Guidelines — Abstract"
+
+- id: ELS-SEC-001
+  scope: conclusion
+  check: section_presence
+  params: {}
+  severity: error
+  engine: deterministic
+  message: "Elsevier papers must include a Conclusion section"
+  source: "Elsevier Author Guidelines — Article Structure"
+
+- id: ELS-CIT-001
+  scope: references
+  check: citation_match
+  params:
+    style: author-year
+  severity: warning
+  engine: deterministic
+  message: "Every reference must be cited at least once in the text, and use author-year style"
+  source: "Elsevier Author Guidelines — Citations"

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paperlint-engine"
+version = "0.1.0"
+description = "PaperLint's deterministic document-analysis engine. No web, database, or queue dependencies."
+requires-python = ">=3.9"
+dependencies = [
+    "python-docx>=1.1",
+    "lxml>=5.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/paperlint_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

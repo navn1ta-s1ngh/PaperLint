@@ -1,0 +1,35 @@
+# Root-level Python tooling only -- not a distributable package. Each
+# Python component (packages/engine, apps/api) owns its own dependency
+# list in its own pyproject.toml; this file exists for the uv workspace
+# wiring and shared lint/test config used across all of them.
+
+[project]
+name = "paperlint-workspace"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/api", "packages/engine"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.5",
+    "pytest>=8.0",
+]
+
+[tool.ruff]
+line-length = 100
+# py39, not py311: packages/engine declares requires-python >=3.9 (it
+# must stay importable wherever the rest of the stack runs), so lint
+# rules shouldn't suggest 3.10+-only constructs like enum.StrEnum.
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

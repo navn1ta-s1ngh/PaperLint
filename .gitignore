@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+npm-debug.log*
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded user documents never belong in the repo (spec §11)
+*.docx
+!packages/engine/tests/fixtures/*.docx
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Docker / infra local state
+postgres-data/
+minio-data/

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Library/Frameworks/Python.framework/**)",
+      "Read(//usr/local/**)",
+      "Bash(brew --version)",
+      "Bash(brew list *)",
+      "Bash(uv --version)"
+    ]
+  }
+}

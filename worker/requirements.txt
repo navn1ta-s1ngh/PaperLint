@@ -1,0 +1,17 @@
+# Celery worker runtime dependencies.
+#
+# The worker is a plain module tree (worker/celery_app.py, worker/tasks/),
+# not a distributable package, so it's installed via requirements.txt
+# rather than a pyproject.toml build. paperlint-engine is installed from
+# the local path so the worker always runs against the in-repo engine.
+#
+# Path below is relative to the repo root -- always run
+# `pip install -r worker/requirements.txt` from there (both the README
+# instructions and worker/Dockerfile's WORKDIR do this).
+
+celery>=5.3
+redis>=5.0
+boto3>=1.34
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+-e packages/engine
