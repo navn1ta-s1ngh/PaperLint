@@ -47,3 +47,13 @@ export interface Version {
   versionNo: number;
   uploadedAt: string;
 }
+
+export interface AuthTokens {
+  accessToken: string;
+  tokenType: string;
+}
+
+export interface PresignedUpload {
+  uploadUrl: string;
+  storageKey: string;
+}

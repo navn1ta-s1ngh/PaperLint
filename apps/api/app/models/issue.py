@@ -2,11 +2,11 @@
 
 Location columns (``block_id``, ``paragraph_index``, ``section_path``)
 mirror the engine's location model exactly (``paperlint_engine.model.
-location.BlockLocation``, spec §7.4) -- ``block_id`` is authoritative
+location.IssueLocation``, spec §7.4) -- ``block_id`` is authoritative
 and what the frontend navigates on; the other two are context and
 fallback. ``engine_source`` records which branch of the deterministic/
 LLM split (spec §8) produced the issue, mirroring
-``paperlint_engine.issues.EngineSource``.
+``paperlint_engine.enums.RuleEngine``.
 
 ``(report_id, rule_id)`` and ``(report_id, section_path)`` are indexed
 because the version-comparison query (spec §9.4) depends on them.
@@ -45,9 +45,7 @@ class Issue(Base):
         Index("ix_issues_report_section", "report_id", "section_path"),
     )
 
-    id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
-    )
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     report_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("reports.id"), nullable=False, index=True
     )

@@ -32,8 +32,7 @@ def get_check(name: str) -> Check:
         return _REGISTRY[name]
     except KeyError:
         raise KeyError(
-            f"no check registered under '{name}' — "
-            f"known checks: {sorted(_REGISTRY)}"
+            f"no check registered under '{name}' — known checks: {sorted(_REGISTRY)}"
         ) from None
 
 

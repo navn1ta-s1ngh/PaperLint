@@ -18,6 +18,9 @@ dev = [
     "pytest>=8.0",
 ]
 
+[project.scripts]
+paperlint = "paperlint_engine.cli:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/paperlint_engine"]
 

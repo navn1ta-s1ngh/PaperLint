@@ -18,7 +18,6 @@ PROMPT_TEMPLATES: dict[str, str] = {
         "contribution? Introduction:\n\n{text}"
     ),
     "limitations_statement": (
-        "Does the following section acknowledge the work's limitations? "
-        "Section:\n\n{text}"
+        "Does the following section acknowledge the work's limitations? Section:\n\n{text}"
     ),
 }

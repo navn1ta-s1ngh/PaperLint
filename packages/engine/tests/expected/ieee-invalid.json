@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "0.1.0",
+  "spec_version": "2.0.0",
+  "template_id": "ieee-conference",
+  "template_name": "IEEE Conference",
+  "document": {
+    "filename": "ieee-invalid.docx",
+    "file_hash": "3677ba0869945c57956f4aacc7f63d52ceff2d732c2744dec5e9b3273c823d2d",
+    "block_count": 14
+  },
+  "status": "completed",
+  "summary": {
+    "errors": 10,
+    "warnings": 13,
+    "total": 23,
+    "skipped": 1,
+    "rule_errors": 0
+  },
+  "issues": [
+    {
+      "rule_id": "IEEE-ABS-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "heading-2",
+        "paragraph_index": 1,
+        "section_path": "Abstract"
+      },
+      "message": "IEEE abstracts should be 150-250 words",
+      "source": "IEEE Conference Template \u2014 Abstract length",
+      "suggestion": null,
+      "metadata": {
+        "word_count": 50
+      }
+    },
+    {
+      "rule_id": "IEEE-HEAD-NUM-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "heading-3",
+        "paragraph_index": 3,
+        "section_path": "Related Work"
+      },
+      "message": "Top-level section headings should be numbered with upper-case Roman numerals (I., II., ...)",
+      "source": "IEEE Conference Template \u2014 Section heading style",
+      "suggestion": null,
+      "metadata": {
+        "scheme": "roman_upper",
+        "level": 1,
+        "text": "Related Work"
+      }
+    },
+    {
+      "rule_id": "IEEE-CIT-FORMAT-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "p-2",
+        "paragraph_index": 4,
+        "section_path": "Related Work"
+      },
+      "message": "IEEE citations must use numbered [n] style, not author-year",
+      "source": "IEEE Conference Template \u2014 Citation style",
+      "suggestion": null,
+      "metadata": {
+        "found": "(Smith, 2020)",
+        "found_style": "author_year",
+        "expected_style": "numeric"
+      }
+    },
+    {
+      "rule_id": "IEEE-FMT-FONT-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "p-2",
+        "paragraph_index": 4,
+        "section_path": "Related Work"
+      },
+      "message": "Body text should use Times New Roman",
+      "source": "IEEE Conference Template \u2014 Body typeface",
+      "suggestion": null,
+      "metadata": {
+        "property": "font_family",
+        "applies_to": "run",
+        "expected": "Times New Roman",
+        "found": [
+          "Arial"
+        ]
+      }
+    },
+    {
+      "rule_id": "IEEE-FMT-SIZE-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "p-2",
+        "paragraph_index": 4,
+        "section_path": "Related Work"
+      },
+      "message": "Body text should be 10pt",
+      "source": "IEEE Conference Template \u2014 Body font size",
+      "suggestion": null,
+      "metadata": {
+        "property": "font_size",
+        "applies_to": "run",
+        "expected": 10,
+        "found": [
+          12.0
+        ]
+      }
+    },
+    {
+      "rule_id": "IEEE-HEAD-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "heading-4",
+        "paragraph_index": 5,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "Heading levels should not skip more than one level at a time",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "from_level": 1,
+        "to_level": 3,
+        "max_level_skip": 1
+      }
+    },
+    {
+      "rule_id": "IEEE-CIT-ORDER-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "p-3",
+        "paragraph_index": 6,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "Numbered citations should first appear in ascending order",
+      "source": "IEEE Conference Template \u2014 Citation style",
+      "suggestion": null,
+      "metadata": {
+        "citation_number": 9,
+        "expected_min": 47
+      }
+    },
+    {
+      "rule_id": "IEEE-CIT-UNDEFINED-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "p-3",
+        "paragraph_index": 6,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "In-text citation has no matching entry in the reference list",
+      "source": "IEEE Conference Template \u2014 Reference list",
+      "suggestion": null,
+      "metadata": {
+        "citation_number": 47
+      }
+    },
+    {
+      "rule_id": "IEEE-CIT-UNDEFINED-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "p-3",
+        "paragraph_index": 6,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "In-text citation has no matching entry in the reference list",
+      "source": "IEEE Conference Template \u2014 Reference list",
+      "suggestion": null,
+      "metadata": {
+        "citation_number": 9
+      }
+    },
+    {
+      "rule_id": "IEEE-FIG-CAP-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "figure-1",
+        "paragraph_index": 8,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "Figure captions must appear below the figure",
+      "source": "IEEE Conference Template \u2014 Figure captions",
+      "suggestion": null,
+      "metadata": {
+        "target": "figure",
+        "caption_block_id": "caption-1",
+        "found_position": "above",
+        "required_position": "below"
+      }
+    },
+    {
+      "rule_id": "IEEE-XREF-FIG-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "figure-1",
+        "paragraph_index": 8,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "Every figure should be referenced at least once in the body text",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "target": "figure",
+        "number": 1,
+        "expected_any_of": [
+          "Fig. 1",
+          "Figure 1"
+        ]
+      }
+    },
+    {
+      "rule_id": "IEEE-TBL-CAP-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "table-1",
+        "paragraph_index": 9,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "Table captions must appear above the table",
+      "source": "IEEE Conference Template \u2014 Table captions",
+      "suggestion": null,
+      "metadata": {
+        "target": "table",
+        "caption_block_id": "caption-2",
+        "found_position": "below",
+        "required_position": "above"
+      }
+    },
+    {
+      "rule_id": "IEEE-XREF-TBL-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "table-1",
+        "paragraph_index": 9,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "Every table should be referenced at least once in the body text",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "target": "table",
+        "number": 1,
+        "expected_any_of": [
+          "Table 1",
+          "Tab. 1"
+        ]
+      }
+    },
+    {
+      "rule_id": "IEEE-FIG-PRESENT-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "figure-2",
+        "paragraph_index": 11,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "Every figure must have a caption",
+      "source": "IEEE Conference Template \u2014 Figure captions",
+      "suggestion": null,
+      "metadata": {
+        "target": "figure"
+      }
+    },
+    {
+      "rule_id": "IEEE-XREF-FIG-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "figure-2",
+        "paragraph_index": 11,
+        "section_path": "Related Work > Dataset Details"
+      },
+      "message": "Every figure should be referenced at least once in the body text",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "target": "figure",
+        "number": 2,
+        "expected_any_of": [
+          "Fig. 2",
+          "Figure 2"
+        ]
+      }
+    },
+    {
+      "rule_id": "IEEE-HEAD-NUM-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "heading-5",
+        "paragraph_index": 12,
+        "section_path": "Conclusion"
+      },
+      "message": "Top-level section headings should be numbered with upper-case Roman numerals (I., II., ...)",
+      "source": "IEEE Conference Template \u2014 Section heading style",
+      "suggestion": null,
+      "metadata": {
+        "scheme": "roman_upper",
+        "level": 1,
+        "text": "Conclusion"
+      }
+    },
+    {
+      "rule_id": "IEEE-SEC-CONCLUSION",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "heading-5",
+        "paragraph_index": 12,
+        "section_path": "Conclusion"
+      },
+      "message": "IEEE papers must include a non-empty Conclusion section",
+      "source": "IEEE Conference Template \u2014 Required sections",
+      "suggestion": null,
+      "metadata": {
+        "section": "Conclusion",
+        "reason": "empty"
+      }
+    },
+    {
+      "rule_id": "IEEE-REF-FIELDS-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-1",
+        "paragraph_index": 14,
+        "section_path": "References"
+      },
+      "message": "Each reference should include a publication year",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "reference_index": 1,
+        "missing_field": "doi",
+        "kind": "optional_warn"
+      }
+    },
+    {
+      "rule_id": "IEEE-CIT-UNCITED-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-2",
+        "paragraph_index": 15,
+        "section_path": "References"
+      },
+      "message": "Reference is listed but never cited in the text",
+      "source": "IEEE Conference Template \u2014 Reference list",
+      "suggestion": null,
+      "metadata": {
+        "reference_index": 2
+      }
+    },
+    {
+      "rule_id": "IEEE-REF-FIELDS-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-2",
+        "paragraph_index": 15,
+        "section_path": "References"
+      },
+      "message": "Each reference should include a publication year",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "reference_index": 2,
+        "missing_field": "year",
+        "kind": "required"
+      }
+    },
+    {
+      "rule_id": "IEEE-REF-FIELDS-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-2",
+        "paragraph_index": 15,
+        "section_path": "References"
+      },
+      "message": "Each reference should include a publication year",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "reference_index": 2,
+        "missing_field": "doi",
+        "kind": "optional_warn"
+      }
+    },
+    {
+      "rule_id": "IEEE-SEC-INTRODUCTION",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-2",
+        "paragraph_index": 15,
+        "section_path": "References"
+      },
+      "message": "IEEE papers must include a non-empty Introduction section",
+      "source": "IEEE Conference Template \u2014 Required sections",
+      "suggestion": null,
+      "metadata": {
+        "section": "Introduction",
+        "reason": "missing"
+      }
+    },
+    {
+      "rule_id": "IEEE-SEC-KEYWORDS",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-2",
+        "paragraph_index": 15,
+        "section_path": "References"
+      },
+      "message": "IEEE papers should include a non-empty Index Terms (keywords) section",
+      "source": "IEEE Conference Template \u2014 Index Terms",
+      "suggestion": null,
+      "metadata": {
+        "section": "Index Terms",
+        "reason": "missing"
+      }
+    }
+  ],
+  "skipped_rules": [
+    {
+      "rule_id": "IEEE-ABS-002",
+      "reason": "llm_not_implemented"
+    }
+  ],
+  "rule_errors": []
+}

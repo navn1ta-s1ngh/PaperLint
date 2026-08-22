@@ -1,0 +1,312 @@
+# IEEE Conference rule spec (spec §9).
+#
+# 26 of these 27 rules execute for real (Phase 2). IEEE-ABS-002 is the
+# one exception -- its engine is llm, so it is always recorded in
+# LintResult.skipped_rules (reason llm_not_implemented) rather than
+# evaluated; the LLM layer is Phase 7 (spec §15).
+#
+# Source honesty (spec §2, Phase 2 instruction): every `source` below
+# reflects either (a) IEEE conference-template characteristics widely
+# and consistently documented across many published guides/templates
+# (numbered citations, Times New Roman body text, figure captions
+# below / table captions above, ALL-CAPS roman-numeral top-level
+# section headings), stated as a general description rather than a
+# fabricated precise clause number, or (b) `source: "unverified"` where
+# the specific claim (an exact section order, a specific point size, an
+# explicit cross-reference mandate) is plausible academic-writing
+# practice but not something confirmed against an actual governing
+# document. See the Phase 2 report for the full list of (b).
+
+template_id: "ieee-conference"
+template_name: "IEEE Conference"
+aliases: ["ieee"]
+spec_version: "2.0.0"
+
+rules:
+  # --- Abstract -------------------------------------------------------
+  - id: IEEE-ABS-001
+    scope: abstract
+    check: word_count
+    params:
+      min: 150
+      max: 250
+    severity: error
+    engine: deterministic
+    message: "IEEE abstracts should be 150-250 words"
+    source: "IEEE Conference Template — Abstract length"
+
+  - id: IEEE-ABS-002
+    scope: abstract
+    check: abstract_structure
+    params: {}
+    severity: warning
+    engine: llm
+    message: "Abstract should read clearly and cover problem, method, result, and conclusion"
+    source: "IEEE Conference Template — Abstract content"
+
+  # --- Required sections -----------------------------------------------
+  - id: IEEE-SEC-ABSTRACT
+    scope: document
+    check: required_section
+    params:
+      section: "Abstract"
+      allow_empty: false
+    severity: error
+    engine: deterministic
+    message: "IEEE papers must include a non-empty Abstract section"
+    source: "IEEE Conference Template — Required sections"
+
+  - id: IEEE-SEC-INTRODUCTION
+    scope: document
+    check: required_section
+    params:
+      section: "Introduction"
+      allow_empty: false
+    severity: error
+    engine: deterministic
+    message: "IEEE papers must include a non-empty Introduction section"
+    source: "IEEE Conference Template — Required sections"
+
+  - id: IEEE-SEC-CONCLUSION
+    scope: document
+    check: required_section
+    params:
+      section: "Conclusion"
+      allow_empty: false
+    severity: error
+    engine: deterministic
+    message: "IEEE papers must include a non-empty Conclusion section"
+    source: "IEEE Conference Template — Required sections"
+
+  - id: IEEE-SEC-REFERENCES
+    scope: document
+    check: required_section
+    params:
+      section: "References"
+      allow_empty: false
+    severity: error
+    engine: deterministic
+    message: "IEEE papers must include a non-empty References section"
+    source: "IEEE Conference Template — Required sections"
+
+  - id: IEEE-SEC-KEYWORDS
+    scope: document
+    check: required_section
+    params:
+      section: "Index Terms"
+      allow_empty: false
+    severity: warning
+    engine: deterministic
+    message: "IEEE papers should include a non-empty Index Terms (keywords) section"
+    source: "IEEE Conference Template — Index Terms"
+
+  - id: IEEE-SEC-ORDER-001
+    scope: document
+    check: section_order
+    params:
+      order: ["Abstract", "Introduction", "Related Work", "Methods", "Results", "Conclusion", "References"]
+      mode: subsequence
+    severity: warning
+    engine: deterministic
+    message: "Sections should appear in the conventional order (Abstract, Introduction, ..., References)"
+    source: "unverified"
+
+  # --- Title -------------------------------------------------------
+  - id: IEEE-TITLE-001
+    scope: document
+    check: block_present
+    params:
+      role: "title"
+      allow_empty: false
+    severity: error
+    engine: deterministic
+    message: "IEEE papers must have a non-empty title"
+    source: "IEEE Conference Template — Title"
+
+  # --- Heading structure and numbering ---------------------------------
+  - id: IEEE-HEAD-001
+    scope: document
+    check: heading_structure
+    params:
+      max_level_skip: 1
+    severity: warning
+    engine: deterministic
+    message: "Heading levels should not skip more than one level at a time"
+    source: "unverified"
+
+  - id: IEEE-HEAD-NUM-001
+    scope: document
+    check: heading_numbering
+    params:
+      scheme: roman_upper
+      applies_to_level: 1
+      exclude: ["Abstract", "Index Terms", "References"]
+    severity: warning
+    engine: deterministic
+    message: "Top-level section headings should be numbered with upper-case Roman numerals (I., II., ...)"
+    source: "IEEE Conference Template — Section heading style"
+
+  # --- Body formatting --------------------------------------------------
+  - id: IEEE-FMT-FONT-001
+    scope: body
+    check: formatting_property
+    params:
+      property: font_family
+      expected: "Times New Roman"
+      applies_to: run
+    severity: warning
+    engine: deterministic
+    message: "Body text should use Times New Roman"
+    source: "IEEE Conference Template — Body typeface"
+
+  - id: IEEE-FMT-SIZE-001
+    scope: body
+    check: formatting_property
+    params:
+      property: font_size
+      expected: 10
+      applies_to: run
+    severity: warning
+    engine: deterministic
+    message: "Body text should be 10pt"
+    source: "IEEE Conference Template — Body font size"
+
+  - id: IEEE-FMT-LINESPACING-001
+    scope: body
+    check: formatting_property
+    params:
+      property: line_spacing
+      expected: 1.0
+      applies_to: paragraph
+    severity: warning
+    engine: deterministic
+    message: "Body text should be single-spaced"
+    source: "unverified"
+
+  - id: IEEE-FMT-ABSTRACT-ALIGN-001
+    scope: abstract
+    check: formatting_property
+    params:
+      property: alignment
+      expected: justify
+      applies_to: paragraph
+    severity: warning
+    engine: deterministic
+    message: "Abstract text should be justified"
+    source: "unverified"
+
+  # --- Figures and tables -----------------------------------------------
+  - id: IEEE-FIG-PRESENT-001
+    scope: document
+    check: caption_present
+    params:
+      target: figure
+    severity: error
+    engine: deterministic
+    message: "Every figure must have a caption"
+    source: "IEEE Conference Template — Figure captions"
+
+  - id: IEEE-TBL-PRESENT-001
+    scope: document
+    check: caption_present
+    params:
+      target: table
+    severity: error
+    engine: deterministic
+    message: "Every table must have a caption"
+    source: "IEEE Conference Template — Table captions"
+
+  - id: IEEE-FIG-CAP-001
+    scope: document
+    check: caption_position
+    params:
+      target: figure
+      position: below
+    severity: error
+    engine: deterministic
+    message: "Figure captions must appear below the figure"
+    source: "IEEE Conference Template — Figure captions"
+
+  - id: IEEE-TBL-CAP-001
+    scope: document
+    check: caption_position
+    params:
+      target: table
+      position: above
+    severity: error
+    engine: deterministic
+    message: "Table captions must appear above the table"
+    source: "IEEE Conference Template — Table captions"
+
+  - id: IEEE-XREF-FIG-001
+    scope: document
+    check: cross_reference_present
+    params:
+      target: figure
+      patterns: ["Fig. {n}", "Figure {n}"]
+    severity: warning
+    engine: deterministic
+    message: "Every figure should be referenced at least once in the body text"
+    source: "unverified"
+
+  - id: IEEE-XREF-TBL-001
+    scope: document
+    check: cross_reference_present
+    params:
+      target: table
+      patterns: ["Table {n}", "Tab. {n}"]
+    severity: warning
+    engine: deterministic
+    message: "Every table should be referenced at least once in the body text"
+    source: "unverified"
+
+  # --- Citations and references ------------------------------------------
+  - id: IEEE-CIT-FORMAT-001
+    scope: body
+    check: citation_format
+    params:
+      style: numeric
+    severity: error
+    engine: deterministic
+    message: "IEEE citations must use numbered [n] style, not author-year"
+    source: "IEEE Conference Template — Citation style"
+
+  - id: IEEE-CIT-ORDER-001
+    scope: body
+    check: citation_order
+    params: {}
+    severity: warning
+    engine: deterministic
+    message: "Numbered citations should first appear in ascending order"
+    source: "IEEE Conference Template — Citation style"
+
+  - id: IEEE-CIT-UNCITED-001
+    scope: document
+    check: uncited_reference
+    params:
+      style: numeric
+    severity: warning
+    engine: deterministic
+    message: "Reference is listed but never cited in the text"
+    source: "IEEE Conference Template — Reference list"
+
+  - id: IEEE-CIT-UNDEFINED-001
+    scope: document
+    check: undefined_citation
+    params:
+      style: numeric
+    severity: error
+    engine: deterministic
+    message: "In-text citation has no matching entry in the reference list"
+    source: "IEEE Conference Template — Reference list"
+
+  - id: IEEE-REF-FIELDS-001
+    scope: reference
+    check: reference_fields
+    params:
+      required: ["year"]
+      optional_warn: ["doi"]
+    severity: error
+    engine: deterministic
+    message: "Each reference should include a publication year"
+    source: "unverified"

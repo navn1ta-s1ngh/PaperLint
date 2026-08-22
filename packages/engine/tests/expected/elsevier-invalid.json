@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "0.1.0",
+  "spec_version": "2.0.0",
+  "template_id": "elsevier-generic",
+  "template_name": "Elsevier Generic",
+  "document": {
+    "filename": "elsevier-invalid.docx",
+    "file_hash": "9a468df4423d82adedf34c7dc62165590f3d6f116d2b21212c66c3daa505f264",
+    "block_count": 9
+  },
+  "status": "completed",
+  "summary": {
+    "errors": 5,
+    "warnings": 5,
+    "total": 10,
+    "skipped": 0,
+    "rule_errors": 0
+  },
+  "issues": [
+    {
+      "rule_id": "ELS-ABS-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "heading-2",
+        "paragraph_index": 1,
+        "section_path": "Abstract"
+      },
+      "message": "Elsevier abstracts should be 100-300 words",
+      "source": "Elsevier Author Guidelines \u2014 Abstract",
+      "suggestion": null,
+      "metadata": {
+        "word_count": 50
+      }
+    },
+    {
+      "rule_id": "ELS-HEAD-NUM-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "heading-3",
+        "paragraph_index": 3,
+        "section_path": "Introduction"
+      },
+      "message": "Top-level section headings should be numbered with arabic numerals (1., 2., ...)",
+      "source": "Elsevier Author Guidelines \u2014 Section numbering",
+      "suggestion": null,
+      "metadata": {
+        "scheme": "arabic",
+        "level": 1,
+        "text": "Introduction"
+      }
+    },
+    {
+      "rule_id": "ELS-CIT-FORMAT-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "p-2",
+        "paragraph_index": 4,
+        "section_path": "Introduction"
+      },
+      "message": "Elsevier citations must use author-year style, not numbered [n] style",
+      "source": "Elsevier Author Guidelines \u2014 Citations",
+      "suggestion": null,
+      "metadata": {
+        "found": "[1]",
+        "found_style": "numeric",
+        "expected_style": "author_year"
+      }
+    },
+    {
+      "rule_id": "ELS-FMT-FONT-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "p-2",
+        "paragraph_index": 4,
+        "section_path": "Introduction"
+      },
+      "message": "Body text should use Times New Roman",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "property": "font_family",
+        "applies_to": "run",
+        "expected": "Times New Roman",
+        "found": [
+          "Arial"
+        ]
+      }
+    },
+    {
+      "rule_id": "ELS-FIG-PRESENT-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "figure-1",
+        "paragraph_index": 5,
+        "section_path": "Introduction"
+      },
+      "message": "Every figure must have a caption",
+      "source": "Elsevier Author Guidelines \u2014 Figure captions",
+      "suggestion": null,
+      "metadata": {
+        "target": "figure"
+      }
+    },
+    {
+      "rule_id": "ELS-CIT-UNCITED-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-1",
+        "paragraph_index": 9,
+        "section_path": "References"
+      },
+      "message": "Reference is listed but never cited in the text",
+      "source": "Elsevier Author Guidelines \u2014 Reference list",
+      "suggestion": null,
+      "metadata": {
+        "reference_index": 1
+      }
+    },
+    {
+      "rule_id": "ELS-REF-FIELDS-001",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-1",
+        "paragraph_index": 9,
+        "section_path": "References"
+      },
+      "message": "Each reference should include a publication year",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "reference_index": 1,
+        "missing_field": "year",
+        "kind": "required"
+      }
+    },
+    {
+      "rule_id": "ELS-REF-FIELDS-001",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-1",
+        "paragraph_index": 9,
+        "section_path": "References"
+      },
+      "message": "Each reference should include a publication year",
+      "source": "unverified",
+      "suggestion": null,
+      "metadata": {
+        "reference_index": 1,
+        "missing_field": "doi",
+        "kind": "optional_warn"
+      }
+    },
+    {
+      "rule_id": "ELS-SEC-CONCLUSION",
+      "severity": "error",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-1",
+        "paragraph_index": 9,
+        "section_path": "References"
+      },
+      "message": "Elsevier papers must include a non-empty Conclusion section",
+      "source": "Elsevier Author Guidelines \u2014 Article Structure",
+      "suggestion": null,
+      "metadata": {
+        "section": "Conclusion",
+        "reason": "missing"
+      }
+    },
+    {
+      "rule_id": "ELS-SEC-KEYWORDS",
+      "severity": "warning",
+      "engine_source": "deterministic",
+      "location": {
+        "block_id": "ref-1",
+        "paragraph_index": 9,
+        "section_path": "References"
+      },
+      "message": "Elsevier papers should include a non-empty Keywords section",
+      "source": "Elsevier Author Guidelines \u2014 Keywords",
+      "suggestion": null,
+      "metadata": {
+        "section": "Keywords",
+        "reason": "missing"
+      }
+    }
+  ],
+  "skipped_rules": [],
+  "rule_errors": []
+}

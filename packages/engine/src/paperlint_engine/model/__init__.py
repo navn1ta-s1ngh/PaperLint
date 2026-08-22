@@ -1,31 +1,33 @@
 """Structured document tree: node types and the issue location model."""
 
 from paperlint_engine.model.document import (
+    Block,
     Caption,
     CaptionPosition,
     Document,
+    DocumentMetadata,
     Figure,
     Formatting,
     Heading,
     Paragraph,
     Reference,
     Run,
-    Section,
     Table,
 )
-from paperlint_engine.model.location import BlockLocation
+from paperlint_engine.model.location import IssueLocation
 
 __all__ = [
-    "BlockLocation",
+    "Block",
     "Caption",
     "CaptionPosition",
     "Document",
+    "DocumentMetadata",
     "Figure",
     "Formatting",
     "Heading",
+    "IssueLocation",
     "Paragraph",
     "Reference",
     "Run",
-    "Section",
     "Table",
 ]

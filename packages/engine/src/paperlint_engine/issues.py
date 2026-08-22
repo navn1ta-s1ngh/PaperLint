@@ -2,37 +2,37 @@
 
 Both branches of the deterministic/LLM split (spec §8) emit issues in
 this same shape. A consumer cannot tell which branch produced an issue
-structurally -- only ``engine_source`` records that.
+structurally -- only ``engine_source`` records that, reusing the same
+``RuleEngine`` enum a ``Rule``'s own ``engine`` field carries (spec §9.1:
+"the ``engine`` field makes the split explicit and auditable").
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from typing import Any
 
-from paperlint_engine.model.location import BlockLocation
+from paperlint_engine.enums import RuleEngine, Severity
+from paperlint_engine.model.location import IssueLocation
 
-
-class Severity(str, Enum):
-    ERROR = "error"
-    WARNING = "warning"
-
-
-class EngineSource(str, Enum):
-    """Which branch of the deterministic/LLM split produced this issue."""
-
-    DETERMINISTIC = "deterministic"
-    LLM = "llm"
+__all__ = ["Issue", "RuleEngine", "Severity"]
 
 
 @dataclass(frozen=True, slots=True)
 class Issue:
-    """A single violation, traceable to the rule and spec section that raised it."""
+    """A single violation, traceable to the rule and spec section that raised it.
+
+    ``suggestion`` is always ``None`` in this phase -- no check yet
+    generates one. ``metadata`` is check-specific supplementary data
+    (e.g. ``word_count``'s actual count); ``None`` when a check has
+    nothing extra to report.
+    """
 
     rule_id: str
     severity: Severity
-    engine_source: EngineSource
-    location: BlockLocation
+    engine_source: RuleEngine
+    location: IssueLocation
     message: str
     source: str
     suggestion: str | None = None
+    metadata: dict[str, Any] | None = None

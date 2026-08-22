@@ -1,0 +1,185 @@
+# Elsevier generic rule spec (spec §9.3) -- the Phase 2 abstraction
+# stress-test. Elsevier exists to prove the rule schema generalizes, not
+# to match IEEE's depth: 13 rules here vs. IEEE's 25 executing, covering
+# the same *categories* where the template genuinely differs (author-year
+# citations, no citation order to enforce, single column, letter-style
+# reference callouts, different section vocabulary) plus a representative
+# slice of what's identical (required sections, figure/table captions,
+# body formatting).
+#
+# See the Phase 2 report for exactly what broke expanding this spec and
+# how it was fixed -- that finding, not this file, is the actual point
+# of this phase.
+
+template_id: "elsevier-generic"
+template_name: "Elsevier Generic"
+aliases: ["elsevier"]
+spec_version: "2.0.0"
+
+rules:
+  - id: ELS-ABS-001
+    scope: abstract
+    check: word_count
+    params:
+      min: 100
+      max: 300
+    severity: error
+    engine: deterministic
+    message: "Elsevier abstracts should be 100-300 words"
+    source: "Elsevier Author Guidelines — Abstract"
+
+  - id: ELS-SEC-INTRODUCTION
+    scope: document
+    check: required_section
+    params:
+      section: "Introduction"
+      allow_empty: false
+    severity: error
+    engine: deterministic
+    message: "Elsevier papers must include a non-empty Introduction section"
+    source: "Elsevier Author Guidelines — Article Structure"
+
+  - id: ELS-SEC-CONCLUSION
+    scope: document
+    check: required_section
+    params:
+      section: "Conclusion"
+      allow_empty: false
+    severity: error
+    engine: deterministic
+    message: "Elsevier papers must include a non-empty Conclusion section"
+    source: "Elsevier Author Guidelines — Article Structure"
+
+  - id: ELS-SEC-KEYWORDS
+    scope: document
+    check: required_section
+    params:
+      section: "Keywords"
+      allow_empty: false
+    severity: warning
+    engine: deterministic
+    message: "Elsevier papers should include a non-empty Keywords section"
+    source: "Elsevier Author Guidelines — Keywords"
+
+  - id: ELS-TITLE-001
+    scope: document
+    check: block_present
+    params:
+      role: "title"
+      allow_empty: false
+    severity: error
+    engine: deterministic
+    message: "Elsevier papers must have a non-empty title"
+    source: "Elsevier Author Guidelines — Title"
+
+  - id: ELS-HEAD-001
+    scope: document
+    check: heading_structure
+    params:
+      max_level_skip: 1
+    severity: warning
+    engine: deterministic
+    message: "Heading levels should not skip more than one level at a time"
+    source: "unverified"
+
+  - id: ELS-HEAD-NUM-001
+    scope: document
+    check: heading_numbering
+    params:
+      scheme: arabic
+      applies_to_level: 1
+      exclude: ["Abstract", "Keywords", "References"]
+    severity: warning
+    engine: deterministic
+    message: "Top-level section headings should be numbered with arabic numerals (1., 2., ...)"
+    source: "Elsevier Author Guidelines — Section numbering"
+
+  - id: ELS-FMT-FONT-001
+    scope: body
+    check: formatting_property
+    params:
+      property: font_family
+      expected: "Times New Roman"
+      applies_to: run
+    severity: warning
+    engine: deterministic
+    message: "Body text should use Times New Roman"
+    source: "unverified"
+
+  - id: ELS-FIG-PRESENT-001
+    scope: document
+    check: caption_present
+    params:
+      target: figure
+    severity: error
+    engine: deterministic
+    message: "Every figure must have a caption"
+    source: "Elsevier Author Guidelines — Figure captions"
+
+  - id: ELS-FIG-CAP-001
+    scope: document
+    check: caption_position
+    params:
+      target: figure
+      position: below
+    severity: error
+    engine: deterministic
+    message: "Figure captions must appear below the figure"
+    source: "Elsevier Author Guidelines — Figure captions"
+
+  - id: ELS-TBL-CAP-001
+    scope: document
+    check: caption_position
+    params:
+      target: table
+      position: above
+    severity: error
+    engine: deterministic
+    message: "Table captions must appear above the table"
+    source: "Elsevier Author Guidelines — Table captions"
+
+  - id: ELS-CIT-FORMAT-001
+    scope: body
+    check: citation_format
+    params:
+      style: author_year
+    severity: error
+    engine: deterministic
+    message: "Elsevier citations must use author-year style, not numbered [n] style"
+    source: "Elsevier Author Guidelines — Citations"
+
+  # No ELS-CIT-ORDER rule: "ascending order" is a numeric-citation
+  # concept only (see checks/citation_order.py) and Elsevier is
+  # author-year here -- the omission itself is how "not applicable" is
+  # expressed (spec §5.4), not a Python special case.
+
+  - id: ELS-CIT-UNCITED-001
+    scope: document
+    check: uncited_reference
+    params:
+      style: author_year
+    severity: warning
+    engine: deterministic
+    message: "Reference is listed but never cited in the text"
+    source: "Elsevier Author Guidelines — Reference list"
+
+  - id: ELS-CIT-UNDEFINED-001
+    scope: document
+    check: undefined_citation
+    params:
+      style: author_year
+    severity: error
+    engine: deterministic
+    message: "In-text citation has no matching entry in the reference list"
+    source: "Elsevier Author Guidelines — Reference list"
+
+  - id: ELS-REF-FIELDS-001
+    scope: reference
+    check: reference_fields
+    params:
+      required: ["year"]
+      optional_warn: ["doi"]
+    severity: error
+    engine: deterministic
+    message: "Each reference should include a publication year"
+    source: "unverified"
