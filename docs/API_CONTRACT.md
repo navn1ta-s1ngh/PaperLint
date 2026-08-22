@@ -7,10 +7,17 @@ this document and says so in its own report — it never diverges
 silently, and this file, not the memory of either track, is the source
 of truth once both are done.
 
-**Status as of this writing: every endpoint below is `status: planned`
-— none are implemented yet.** Phase 3 marks each `implemented` as it
-lands, in the same commit as the code, and calls out in its report
-anywhere it had to change this document to build something real.
+**Status as of Phase 3's completion: every endpoint below is
+`status: implemented`.** Backed by real auth (JWT access/refresh with
+rotation + reuse detection), Postgres persistence (SQLAlchemy + Alembic),
+MinIO/S3 presigned uploads, and synchronous analysis via
+`packages/engine`. No divergences from this contract were needed to
+build it — the two issues flagged in the Phase 3 brief (the reports
+router reshaping issues instead of passing `LintResult` through
+verbatim, and the upload flow being split across two endpoints instead
+of the one this document already specified) were both bugs in the
+*scaffold*, not in this contract; both are fixed and this document was
+already correct. See the Phase 3 report for the full account.
 
 ## Conventions
 
@@ -76,7 +83,7 @@ the shape under `GET /reports/{id}` below.
 
 ## `POST /auth/register`
 
-**Status:** planned
+**Status:** implemented
 
 ```json
 // request
@@ -93,7 +100,7 @@ Errors: `VALIDATION_ERROR` (400, weak password / bad email),
 
 ## `POST /auth/login`
 
-**Status:** planned
+**Status:** implemented
 
 ```json
 // request
@@ -111,7 +118,7 @@ wrong, never distinguishing the two).
 
 ## `POST /auth/refresh`
 
-**Status:** planned
+**Status:** implemented
 
 No body — reads the refresh cookie. Rotates it: issues a new
 access+refresh pair, invalidates the old refresh token. Presenting an
@@ -126,7 +133,7 @@ signal available that a refresh token has leaked.
 
 ## `POST /auth/logout`
 
-**Status:** planned
+**Status:** implemented
 
 Clears both cookies and revokes the current refresh token server-side.
 
@@ -145,7 +152,7 @@ used for cross-user access — see `NOT_FOUND` in the error table above).
 
 ## `GET /projects`
 
-**Status:** planned
+**Status:** implemented
 
 ```json
 // 200
@@ -158,7 +165,7 @@ used for cross-user access — see `NOT_FOUND` in the error table above).
 
 ## `POST /projects`
 
-**Status:** planned
+**Status:** implemented
 
 ```json
 // request
@@ -176,7 +183,7 @@ section); an unknown value is `VALIDATION_ERROR` (400).
 
 ## `GET /projects/{id}`
 
-**Status:** planned
+**Status:** implemented
 
 ```json
 // 200
@@ -195,7 +202,7 @@ Errors: `NOT_FOUND` (404).
 
 ## `POST /projects/{id}/versions`
 
-**Status:** planned
+**Status:** implemented
 
 Registers a new version slot and returns a presigned PUT URL — the
 client uploads the `.docx` directly to object storage, never through
@@ -227,7 +234,7 @@ type), `NOT_FOUND` (404, project).
 
 ## `POST /versions/{id}/analyze`
 
-**Status:** planned
+**Status:** implemented
 
 Downloads the uploaded file from storage, calls the engine's
 `lint_document(path, spec)`, persists a `Report` + its `Issue` rows
@@ -247,7 +254,7 @@ a server bug), `NOT_FOUND` (404, version).
 
 ## `GET /reports/{id}`
 
-**Status:** planned
+**Status:** implemented
 
 ```json
 // 200
@@ -281,7 +288,7 @@ a server bug), `NOT_FOUND` (404, version).
 
 ## `GET /projects/{id}/compare?from={version_id}&to={version_id}`
 
-**Status:** planned
+**Status:** implemented
 
 Compares the two versions' most recent reports on **`(rule_id,
 section_path)`** — deliberately never `block_id`, which is only stable

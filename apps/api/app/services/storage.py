@@ -1,9 +1,12 @@
 """Object storage boundary (spec §11, §16).
 
 MinIO locally, an S3-compatible provider when deployed -- same API, so
-swapping providers is configuration only (spec §16.2). The full upload
-flow (presigned PUT, completion callback) is Phase 4 work; this fixes
-the interface the router and worker will both need.
+swapping providers is configuration only (spec §16.2). Files never pass
+through the API process: ``POST /projects/{id}/versions`` hands the
+client a presigned PUT URL and the client uploads directly to storage;
+``POST /versions/{id}/analyze`` downloads server-side (a normal,
+credentialed ``get_object`` -- the server already holds the credentials,
+so there's no reason to sign a URL to itself just to read it back).
 
 This client is deliberately not shared with ``worker/`` -- the worker
 must not depend on ``apps/api`` (spec §6.3, "worker ... must not
@@ -16,30 +19,77 @@ from __future__ import annotations
 
 from typing import Protocol
 
+import boto3
+from botocore.client import Config as BotoConfig
+from botocore.exceptions import ClientError
+
+from app.core.config import get_settings
+
 
 class StorageClient(Protocol):
-    def presigned_upload_url(self, key: str, *, expires_in: int = 3600) -> str: ...
+    def ensure_bucket(self) -> None: ...
 
-    def presigned_download_url(self, key: str, *, expires_in: int = 3600) -> str: ...
+    def presigned_upload_url(
+        self, key: str, *, content_type: str, expires_in: int = 3600
+    ) -> str: ...
+
+    def download_bytes(self, key: str) -> bytes: ...
 
 
 class S3StorageClient:
-    """Boto3-backed implementation, works against MinIO and real S3 alike.
-
-    Not implemented yet -- Phase 4 (spec §15).
-    """
+    """Boto3-backed implementation, works against MinIO and real S3 alike."""
 
     def __init__(
-        self, *, endpoint_url: str, bucket: str, access_key: str, secret_key: str, region: str
+        self,
+        *,
+        endpoint_url: str | None,
+        bucket: str,
+        access_key: str,
+        secret_key: str,
+        region: str,
     ):
-        self.endpoint_url = endpoint_url
         self.bucket = bucket
-        self.access_key = access_key
-        self.secret_key = secret_key
-        self.region = region
+        self._client = boto3.client(
+            "s3",
+            endpoint_url=endpoint_url,
+            aws_access_key_id=access_key,
+            aws_secret_access_key=secret_key,
+            region_name=region,
+            # Path-style addressing + SigV4: what MinIO expects; real S3
+            # accepts both, so this is safe for both targets (spec §16.2).
+            config=BotoConfig(signature_version="s3v4", s3={"addressing_style": "path"}),
+        )
 
-    def presigned_upload_url(self, key: str, *, expires_in: int = 3600) -> str:
-        raise NotImplementedError("presigned uploads are Phase 4 work — see spec §15")
+    def ensure_bucket(self) -> None:
+        try:
+            self._client.head_bucket(Bucket=self.bucket)
+        except ClientError:
+            self._client.create_bucket(Bucket=self.bucket)
 
-    def presigned_download_url(self, key: str, *, expires_in: int = 3600) -> str:
-        raise NotImplementedError("presigned downloads are Phase 4 work — see spec §15")
+    def presigned_upload_url(self, key: str, *, content_type: str, expires_in: int = 3600) -> str:
+        return self._client.generate_presigned_url(
+            "put_object",
+            Params={"Bucket": self.bucket, "Key": key, "ContentType": content_type},
+            ExpiresIn=expires_in,
+        )
+
+    def download_bytes(self, key: str) -> bytes:
+        obj = self._client.get_object(Bucket=self.bucket, Key=key)
+        return obj["Body"].read()
+
+
+def get_storage_client() -> StorageClient:
+    """A FastAPI dependency factory, not ``@lru_cache``d: tests run against
+    an in-process mock S3 (moto) that must intercept calls made *during*
+    its active context, and boto3 client construction is cheap enough that
+    caching buys nothing worth the test friction.
+    """
+
+    settings = get_settings()
+    return S3StorageClient(
+        endpoint_url=settings.s3_endpoint_url,
+        bucket=settings.s3_bucket,
+        access_key=settings.s3_access_key,
+        secret_key=settings.s3_secret_key,
+        region=settings.s3_region,
+    )

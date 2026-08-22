@@ -1,6 +1,7 @@
-"""API router boundaries: auth, projects, documents, reports (spec §12).
+"""API routers: auth, projects, versions (upload + analyze), reports
+(spec §12).
 
-Contains request/response wiring only -- never linting logic (spec
-§6.3). Each router is a placeholder returning HTTP 501 until its phase
-lands.
+Request/response wiring only -- never linting logic (spec §6.3). Every
+route persists or serves data; the engine (``packages/engine``) is the
+only thing that ever computes a lint finding.
 """

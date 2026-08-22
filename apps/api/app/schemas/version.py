@@ -1,25 +1,28 @@
-"""Pydantic request/response shapes for the documents (version upload) router.
-Phase 4 (spec §15)."""
+"""Pydantic request/response shapes for ``POST /projects/{id}/versions``
+(``docs/API_CONTRACT.md``).
+
+One endpoint, not two: it both creates the ``Version`` row and returns a
+presigned upload URL in the same response -- see the Phase 3 report for
+why the scaffold's original presign-then-register split was collapsed to
+match the contract.
+"""
 
 from __future__ import annotations
 
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 
 
-class VersionCreate(BaseModel):
-    """Registers a version after the client has uploaded to the presigned URL."""
-
-    storage_key: str
-    file_hash: str
+class VersionCreateRequest(BaseModel):
+    filename: str
+    content_type: str
 
 
-class VersionRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: uuid.UUID
-    project_id: uuid.UUID
+class VersionCreateResponse(BaseModel):
+    version_id: uuid.UUID
     version_no: int
-    uploaded_at: datetime
+    upload_url: str
+    upload_method: str = "PUT"
+    expires_at: datetime
