@@ -12,6 +12,9 @@ export default function HomePage() {
       <Link href="/dashboard" className="text-sm font-medium text-blue-600 hover:underline">
         Go to dashboard →
       </Link>
+      <Link href="/viewer" className="text-sm font-medium text-blue-600 hover:underline">
+        Open standalone report viewer (sample data) →
+      </Link>
     </main>
   );
 }
