@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "engine_version": "0.1.0",
+  "spec_version": "2.0.0",
+  "template_id": "ieee-conference",
+  "template_name": "IEEE Conference",
+  "document": {
+    "filename": "ieee-valid.docx",
+    "file_hash": "3ce1ee960efb739259794af94db1875c52dd2d26d0761ddc7f07a31b166345f2",
+    "block_count": 21
+  },
+  "status": "completed",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "total": 0,
+    "skipped": 1,
+    "rule_errors": 0
+  },
+  "issues": [],
+  "skipped_rules": [
+    {
+      "rule_id": "IEEE-ABS-002",
+      "reason": "llm_not_implemented"
+    }
+  ],
+  "rule_errors": []
+}
